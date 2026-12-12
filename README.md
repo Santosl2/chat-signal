@@ -1,16 +1,20 @@
 # Signal Chat Laboratory
 
 Laboratório educacional de mensageria 1:1 baseado no Signal Protocol moderno.
-Nesta etapa existem apenas a fundação, as interfaces e os testes de contrato;
-nenhum protocolo ou biblioteca criptográfica foi escolhido ou implementado.
+Existem a fundação, os testes de contrato e um relay WebSocket com uma página de
+teste. **As mensagens ainda trafegam sem criptografia**: nenhum protocolo ou biblioteca criptográfica foi escolhido ou implementado.
 
 ## Uso
 
 ```sh
 nvm use
 pnpm install
+pnpm dev     # servidor em http://localhost:3000
 pnpm check   # typecheck + testes
 ```
+
+Com o servidor no ar, abra as duas URLs impressas no terminal, uma por aba, e
+clique em Conectar em cada uma.
 
 ## Estrutura
 
@@ -18,6 +22,9 @@ pnpm check   # typecheck + testes
 |---|---|---|
 | `src/crypto` | Interfaces criptográficas e CSPRNG do sistema | nada do projeto |
 | `src/protocol` | Prekeys e persistência transacional (interfaces) | `src/crypto` |
+| `src/transport` | Mensagens trocadas entre cliente e servidor | nada do projeto |
+| `src/server` | HTTP e relay WebSocket; não conhece chaves nem lê o conteúdo | `src/transport` |
+| `src/web` | Página de teste no navegador | nada do projeto |
 | `test` | Testes, Alice/Bob, fonte determinística e fixtures | tudo |
 
 ## Próximo passo

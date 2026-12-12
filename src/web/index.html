@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Chat Laboratory</title>
+    <style>
+      :root { color-scheme: light dark; --line: light-dark(#ccd2da, #3b424d); --own: light-dark(#dbe9ff, #1d3a66); }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0 auto; max-width: 40rem; height: 100dvh; padding: 1rem; display: flex; flex-direction: column; gap: .75rem; font: 1rem/1.5 system-ui, sans-serif; }
+      h1 { margin: 0; font-size: 1.15rem; }
+      p { margin: 0; }
+      form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+      label { flex: 1 1 10rem; display: grid; gap: .25rem; font-size: .875rem; }
+      input, button { font: inherit; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: .5rem; }
+      input { width: 100%; }
+      .warning { padding: .5rem .75rem; border-radius: .5rem; font-size: .875rem; background: light-dark(#fff1cc, #4a3a0c); }
+      #chat { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: .75rem; }
+      #messages { flex: 1; overflow-y: auto; margin: 0; padding: .75rem; list-style: none; display: flex; flex-direction: column; gap: .5rem; border: 1px solid var(--line); border-radius: .5rem; }
+      #messages li { max-width: 80%; padding: .4rem .75rem; border: 1px solid var(--line); border-radius: .75rem; align-self: start; overflow-wrap: anywhere; white-space: pre-wrap; }
+      #messages li.own { align-self: end; background: var(--own); }
+    </style>
+  </head>
+  <body>
+    <h1>Signal Chat Laboratory</h1>
+    <p class="warning">Sem criptografia por enquanto: o servidor consegue ler as mensagens.</p>
+
+    <form id="join">
+      <label>Seu nome <input name="user" required maxlength="32" autocomplete="off" /></label>
+      <label>Falar com <input name="peer" required maxlength="32" autocomplete="off" /></label>
+      <button>Conectar</button>
+    </form>
+
+    <p id="status" role="status">Desconectado</p>
+
+    <section id="chat" hidden>
+      <ul id="messages" aria-live="polite" aria-label="Mensagens"></ul>
+      <form id="send">
+        <label>Mensagem <input name="text" required autocomplete="off" /></label>
+        <button>Enviar</button>
+      </form>
+    </section>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
